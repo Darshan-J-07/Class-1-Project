@@ -1,6 +1,13 @@
 import { useState } from "react";
 import "./App.css";
 
+import AppHeader from "./components/AppHeader";
+import SearchBar from "./components/SearchBar";
+import UnitToggle from "./components/UnitToggle";
+import StatusMessage from "./components/StatusMessage";
+import WeatherCard from "./components/WeatherCard";
+import SearchHistory from "./components/SearchHistory";
+
 function App() {
   const [city, setCity] = useState("");
   const [temperature, setTemperature] = useState(null);
@@ -51,88 +58,32 @@ function App() {
       });
   }
 
-  function handleKeyDown(e) {
-    if (e.key === "Enter") fetchWeather();
-  }
-
-  function displayTemp() {
-    if (temperature === null) return null;
-    if (unit === "C") return `${temperature.toFixed(1)} °C`;
-    return `${((temperature * 9) / 5 + 32).toFixed(1)} °F`;
+  function handleHistorySelect(selectedCity) {
+    setCity(selectedCity);
+    fetchWeather(selectedCity);
   }
 
   return (
     <div className="app">
-      <h1>Weather</h1>
+      <AppHeader />
 
-      {/* Search */}
-      <div className="search-row">
-        <input
-          type="text"
-          placeholder="Enter city name…"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-        <button onClick={() => fetchWeather()}>Search</button>
-      </div>
+      <SearchBar city={city} setCity={setCity} onSearch={() => fetchWeather()} />
 
-      {/* Unit toggle */}
-      <div className="toggle-row">
-        <button
-          className={`unit-btn ${unit === "C" ? "active" : ""}`}
-          onClick={() => setUnit("C")}
-        >
-          °C
-        </button>
-        <button
-          className={`unit-btn ${unit === "F" ? "active" : ""}`}
-          onClick={() => setUnit("F")}
-        >
-          °F
-        </button>
-      </div>
+      <UnitToggle unit={unit} setUnit={setUnit} />
 
-      {/* States */}
-      {loading && <p className="status-msg">Loading…</p>}
-      {error && <p className="status-msg error">{error}</p>}
+      <StatusMessage loading={loading} error={error} />
 
-      {/* Weather card */}
       {temperature !== null && !loading && (
-        <div className="weather-card">
-          <p className="city-name">{city}</p>
-          {icon && (
-            <img
-              src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
-              alt={condition}
-              className="weather-icon"
-            />
-          )}
-          <p className="temp">{displayTemp()}</p>
-          <p className="condition">{condition}</p>
-        </div>
+        <WeatherCard
+          city={city}
+          temperature={temperature}
+          condition={condition}
+          icon={icon}
+          unit={unit}
+        />
       )}
 
-      {/* Search history */}
-      {history.length > 0 && (
-        <div className="history">
-          <p className="history-label">Recent searches</p>
-          <div className="history-chips">
-            {history.map((c) => (
-              <button
-                key={c}
-                className="chip"
-                onClick={() => {
-                  setCity(c);
-                  fetchWeather(c);
-                }}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <SearchHistory history={history} onSelect={handleHistorySelect} />
     </div>
   );
 }

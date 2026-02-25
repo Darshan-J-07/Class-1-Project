@@ -65,12 +65,43 @@ body::after {
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.app h1 {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 3px;
+/* ── App Header ─────────────────────── */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(108, 99, 255, 0.55));
+}
+
+.title-icon {
+  font-size: 2.6rem;
+  -webkit-text-fill-color: initial;
+  filter: drop-shadow(0 0 10px rgba(255, 220, 80, 0.7));
+}
+
+.app-subtitle {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
 }
 
 /* ── Search row ─────────────────────── */
