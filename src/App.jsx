@@ -18,11 +18,15 @@ function App() {
   const [error, setError] = useState("");
   const [history, setHistory] = useState([]);
 
-  const API_KEY = "25e5a608a3e5ac7521143c117de3e744";
+  const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
   function fetchWeather(searchCity) {
     const target = searchCity || city;
     if (!target.trim()) return;
+    if (!API_KEY) {
+      setError("Configure the OpenWeather API key to search.");
+      return;
+    }
 
     setLoading(true);
     setError("");
@@ -31,7 +35,7 @@ function App() {
     setIcon("");
 
     fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${target}&appid=${API_KEY}&units=metric`
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(target.trim())}&appid=${encodeURIComponent(API_KEY)}&units=metric`
     )
       .then((res) => {
         if (!res.ok) throw new Error("City not found");

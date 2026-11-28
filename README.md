@@ -1,16 +1,7 @@
-# React + Vite
+# Weather Search Lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite coursework for searching current OpenWeather conditions by city, switching temperature units, and revisiting the five most recent successful searches. Original Git history credits VERGICROCKY.
 
-Currently, two official plugins are available:
+Run `npm ci` and `npm run dev` with Node 22. Copy `.env.example` to `.env.local` and set `VITE_OPENWEATHER_API_KEY` before searching. Vite exposes this value to the browser. Use your own restricted development key and rotate a key previously included in source if it is active. A shared hosted version would need a server-side provider integration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run `npm run lint` and `npm run build` for static checks. Live forecast retrieval requires an OpenWeather account and network access.
